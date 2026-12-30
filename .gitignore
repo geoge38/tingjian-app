@@ -1,0 +1,15 @@
+# Build & Gradle outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# Signing keystore (keep private, never commit)
+*.jks
+*.keystore
+
+# Large prebuilt offline ONNX models & Sherpa-ONNX AAR (download via scripts/download_models.sh)
+app/libs/*.aar
+app/src/main/assets/models/

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Speech bubble with clear subtitle lines representing seeing speech -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,30 C26,25.6 29.6,22 34,22 L74,22 C78.4,22 82,25.6 82,30 L82,62 C82,66.4 78.4,70 74,70 L48,70 L32,84 L35,70 L34,70 C29.6,70 26,66.4 26,62 Z" />
+    <!-- Subtitle bars inside bubble -->
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M36,36 L72,36 C73.7,36 75,37.3 75,39 C75,40.7 73.7,42 72,42 L36,42 C34.3,42 33,40.7 33,39 C33,37.3 34.3,36 36,36 Z" />
+    <path
+        android:fillColor="#15803D"
+        android:pathData="M36,49 L64,49 C65.7,49 67,50.3 67,52 C67,53.7 65.7,55 64,55 L36,55 C34.3,55 33,53.7 33,52 C33,50.3 34.3,49 36,49 Z" />
+</vector>

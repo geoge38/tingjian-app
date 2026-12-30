@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">听见</string>
+    <string name="accessibility_service_label">听见 · 微信视频通话收音增强</string>
+    <string name="accessibility_service_description">仅用于帮助听障用户在微信视频/语音通话期间同时采集通话外放声音生成实时字幕，不读取任何聊天内容或屏幕隐私。</string>
+</resources>
