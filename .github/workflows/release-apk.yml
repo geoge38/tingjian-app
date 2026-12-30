@@ -43,23 +43,31 @@ jobs:
             -storepass tingjian2026 -keypass tingjian2026 \
             -dname "CN=TingJian, OU=Family, O=TingJian, L=Beijing, ST=Beijing, C=CN"
 
-      - name: Build signed Release APK
-        run: gradle assembleRelease --no-daemon --stacktrace
-
-      - name: Verify APK signature
+      - name: Build signed Release APK (ARM64 + ARMv7 for real Android Pads/Phones)
         run: |
+          gradle assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk TingJian-v1.1.0-release.apk
-          ls -lh TingJian-v1.1.0-release.apk
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/apksigner" verify --verbose TingJian-v1.1.0-release.apk
 
-      - name: Upload APK to GitHub Release v1.1.0
+      - name: Build signed Emulator APK (x86_64 + ARM64 for Appetize.io / Windows Emulators)
+        run: |
+          gradle assembleRelease -PincludeX86=true --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk TingJian-v1.1.0-emulator-x86_64.apk
+
+      - name: Verify APK signatures
+        run: |
+          APKSIGNER="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)/apksigner"
+          ls -lh TingJian-v1.1.0-release.apk TingJian-v1.1.0-emulator-x86_64.apk
+          "$APKSIGNER" verify --verbose TingJian-v1.1.0-release.apk
+          "$APKSIGNER" verify --verbose TingJian-v1.1.0-emulator-x86_64.apk
+
+      - name: Upload APKs to GitHub Release v1.1.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view v1.1.0 >/dev/null 2>&1; then
-            gh release upload v1.1.0 TingJian-v1.1.0-release.apk --clobber
+            gh release upload v1.1.0 TingJian-v1.1.0-release.apk TingJian-v1.1.0-emulator-x86_64.apk --clobber
           else
-            gh release create v1.1.0 TingJian-v1.1.0-release.apk \
-              --title "听见 v1.1.0（平板/手机通用正式版 APK）" \
-              --notes "直接下载下方 TingJian-v1.1.0-release.apk 安装到安卓平板或手机即可。"
+            gh release create v1.1.0 TingJian-v1.1.0-release.apk TingJian-v1.1.0-emulator-x86_64.apk \
+              --title "听见 v1.1.0（平板/手机通用正式版 + 模拟器测试版 APK）" \
+              --notes "真机平板/手机请下载 TingJian-v1.1.0-release.apk；Appetize.io 云端安卓虚拟机或 Windows x86_64 模拟器测试请下载 TingJian-v1.1.0-emulator-x86_64.apk。"
           fi
